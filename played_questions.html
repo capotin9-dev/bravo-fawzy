@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أرشيف الأسئلة المستخدمة | براڤو عليك فوزي</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #04080f;
+    --surface: #0b1220;
+    --surface2: #111d30;
+    --border: #1c2d45;
+    --gold: #f5c842;
+    --gold2: #c9971e;
+    --blue: #00aaff;
+    --text: #ddeeff;
+    --dim: #7890ad;
+    --red: #ff3d55;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    direction: rtl;
+    color: var(--text);
+    background: var(--bg);
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 30%, rgba(0,120,255,0.09), transparent 55%),
+      radial-gradient(ellipse at 85% 15%, rgba(245,200,66,0.08), transparent 50%);
+    pointer-events: none;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    width: min(1120px, calc(100% - 28px));
+    margin: 0 auto;
+    padding: 34px 0 60px;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(17,29,48,0.96), rgba(7,13,23,0.96));
+    box-shadow: 0 18px 60px rgba(0,0,0,0.32);
+  }
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(28px, 6vw, 50px);
+    font-weight: 900;
+    line-height: 1.15;
+    background: linear-gradient(135deg, var(--gold), #fff 55%, var(--blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero p { margin: 0; color: var(--dim); line-height: 1.7; }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid var(--gold2);
+    border-radius: 11px;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.18s ease;
+  }
+
+  .back-link:hover { background: rgba(245,200,66,0.1); transform: translateY(-2px); }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+  }
+
+  .stat {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+    text-align: center;
+  }
+
+  .stat strong { display: block; color: var(--gold); font-size: 26px; font-weight: 900; }
+  .stat span { color: var(--dim); font-size: 13px; }
+
+  .toolbar {
+    position: sticky;
+    top: 10px;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(180px, 280px);
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: rgba(11,18,32,0.94);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+  }
+
+  .toolbar input,
+  .toolbar select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    outline: none;
+    background: var(--surface2);
+    color: var(--text);
+    font: inherit;
+  }
+
+  .toolbar input:focus,
+  .toolbar select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,170,255,0.1); }
+
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .category {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: 0 12px 34px rgba(0,0,0,0.2);
+  }
+
+  .category-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    align-items: center;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #17253b, #101a2a);
+  }
+
+  .category h2 { margin: 0; color: var(--blue); font-size: 18px; }
+
+  .count {
+    min-width: 36px;
+    padding: 4px 10px;
+    border: 1px solid rgba(245,200,66,0.35);
+    border-radius: 999px;
+    color: var(--gold);
+    background: rgba(245,200,66,0.08);
+    font-size: 13px;
+    font-weight: 900;
+    text-align: center;
+  }
+
+  ol { margin: 0; padding: 8px 44px 12px 16px; }
+
+  li {
+    padding: 11px 4px 11px 8px;
+    border-bottom: 1px solid rgba(28,45,69,0.7);
+    line-height: 1.65;
+  }
+
+  li:last-child { border-bottom: 0; }
+  li::marker { color: var(--gold2); font-weight: 700; }
+
+  .batch {
+    display: block;
+    margin-top: 4px;
+    color: var(--dim);
+    font-size: 11px;
+  }
+
+  .empty,
+  .error {
+    grid-column: 1 / -1;
+    padding: 40px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    color: var(--dim);
+    text-align: center;
+  }
+
+  .error { color: var(--red); }
+
+  @media (max-width: 760px) {
+    .page { width: min(100% - 20px, 1120px); padding-top: 18px; }
+    .hero { grid-template-columns: 1fr; padding: 20px; }
+    .back-link { width: 100%; }
+    .stats { grid-template-columns: 1fr; }
+    .toolbar { position: static; grid-template-columns: 1fr; }
+    .categories { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="hero">
+    <div>
+      <h1>أرشيف الأسئلة المستخدمة</h1>
+      <p>كل الأسئلة التي تم لعبها، مجمعة حسب الفئة ولا تظهر في قوائم اللعبة النشطة.</p>
+    </div>
+    <a class="back-link" href="./">العودة إلى اللعبة</a>
+  </section>
+
+  <section class="stats" aria-label="إحصائيات الأرشيف">
+    <div class="stat"><strong id="totalCount">...</strong><span>سؤال مؤرشف</span></div>
+    <div class="stat"><strong id="categoryCount">...</strong><span>فئة</span></div>
+    <div class="stat"><strong id="visibleCount">...</strong><span>سؤال ظاهر</span></div>
+  </section>
+
+  <section class="toolbar" aria-label="البحث والتصفية">
+    <input id="searchInput" type="search" placeholder="ابحث في كل الأسئلة..." aria-label="البحث في الأسئلة المؤرشفة" autocomplete="off">
+    <select id="categoryFilter" aria-label="اختيار الفئة">
+      <option value="">كل الفئات</option>
+    </select>
+  </section>
+
+  <section class="categories" id="categories">
+    <div class="empty">جاري تحميل الأرشيف...</div>
+  </section>
+</main>
+
+<script>
+const categoryOrder = [
+  'الدوري الإنجليزي ⚽', 'الدوري المصري ⚽', 'عملات 💰', 'ولايات أمريكية 🗺️',
+  'عواصم 🌍', 'تاريخ إسلامي ☪️', 'أفلام مصرية 🎬', 'علوم وطب 🔬',
+  'دول وأعلام 🚩', 'كوبليهات عمرو دياب 🎵', 'مسلسلات مصرية 📺',
+  'كأس الأمم الأفريقية 🏆', 'كأس العالم 🏆', 'كوبليهات تامر حسني 🎵',
+  'كوبليهات أغاني ميكس 🎵', 'افيهات افلام 🎭'
+];
+
+let archiveItems = [];
+
+function parseArchive(markdown) {
+  const knownCategories = new Set(categoryOrder);
+  let section = '';
+  let category = '';
+  const items = [];
+
+  markdown.split(/\r?\n/).forEach(rawLine => {
+    const line = rawLine.trim();
+    if (line.startsWith('## ')) {
+      const heading = line.slice(3).trim();
+      if (knownCategories.has(heading)) {
+        category = heading;
+      } else {
+        section = heading;
+        category = '';
+      }
+      return;
+    }
+    if (line.startsWith('### ')) {
+      const heading = line.slice(4).trim();
+      category = knownCategories.has(heading) ? heading : '';
+      return;
+    }
+    if (line.startsWith('- ') && category) {
+      items.push({ question: line.slice(2).trim(), category, section });
+    }
+  });
+
+  return items;
+}
+
+function render() {
+  const term = document.getElementById('searchInput').value.trim().toLocaleLowerCase('ar');
+  const selectedCategory = document.getElementById('categoryFilter').value;
+  const filtered = archiveItems.filter(item => {
+    const matchesCategory = !selectedCategory || item.category === selectedCategory;
+    const matchesTerm = !term || item.question.toLocaleLowerCase('ar').includes(term);
+    return matchesCategory && matchesTerm;
+  });
+
+  document.getElementById('visibleCount').textContent = filtered.length;
+  const container = document.getElementById('categories');
+  container.innerHTML = '';
+
+  const grouped = Object.groupBy(filtered, item => item.category);
+  categoryOrder.forEach(category => {
+    const items = grouped[category];
+    if (!items?.length) return;
+
+    const card = document.createElement('article');
+    card.className = 'category';
+    const head = document.createElement('div');
+    head.className = 'category-head';
+    const title = document.createElement('h2');
+    title.textContent = category;
+    const count = document.createElement('span');
+    count.className = 'count';
+    count.textContent = items.length;
+    head.append(title, count);
+
+    const list = document.createElement('ol');
+    items.forEach(item => {
+      const row = document.createElement('li');
+      row.append(document.createTextNode(item.question));
+      if (item.section) {
+        const batch = document.createElement('span');
+        batch.className = 'batch';
+        batch.textContent = item.section;
+        row.appendChild(batch);
+      }
+      list.appendChild(row);
+    });
+
+    card.append(head, list);
+    container.appendChild(card);
+  });
+
+  if (!container.children.length) {
+    container.innerHTML = '<div class="empty">لا توجد أسئلة مطابقة للبحث.</div>';
+  }
+}
+
+async function loadArchive() {
+  try {
+    const response = await fetch('./played_questions_archive.md', { cache: 'no-store' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    archiveItems = parseArchive(await response.text());
+    if (!archiveItems.length) throw new Error('Archive is empty');
+
+    const categories = [...new Set(archiveItems.map(item => item.category))]
+      .sort((a, b) => categoryOrder.indexOf(a) - categoryOrder.indexOf(b));
+    const filter = document.getElementById('categoryFilter');
+    categories.forEach(category => {
+      const option = document.createElement('option');
+      option.value = category;
+      option.textContent = category;
+      filter.appendChild(option);
+    });
+
+    document.getElementById('totalCount').textContent = archiveItems.length;
+    document.getElementById('categoryCount').textContent = categories.length;
+    render();
+  } catch (error) {
+    document.getElementById('categories').innerHTML =
+      '<div class="error">تعذر تحميل الأرشيف. حاول تحديث الصفحة.</div>';
+    document.getElementById('totalCount').textContent = '—';
+    document.getElementById('categoryCount').textContent = '—';
+    document.getElementById('visibleCount').textContent = '—';
+    console.error('Failed to load played-question archive:', error);
+  }
+}
+
+document.getElementById('searchInput').addEventListener('input', render);
+document.getElementById('categoryFilter').addEventListener('change', render);
+loadArchive();
+</script>
+</body>
+</html>
