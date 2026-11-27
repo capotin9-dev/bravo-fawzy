@@ -490,7 +490,7 @@
           <div class="movie-label" id="movieLabel">اضغط "اكشف فيلم" عشان تبدأ جولة جديدة</div>
           <div class="movie-name" id="movieName">جاهزين؟</div>
           <div class="movie-meta" id="movieMeta">
-            <span class="pill">179 فيلم في البركة</span>
+            <span class="pill">275 فيلم في البركة</span>
             <span class="pill">قديم وجديد</span>
             <span class="pill">سهل وصعب</span>
           </div>
@@ -501,6 +501,7 @@
         <button class="primary" id="revealBtn" onclick="revealMovie()">🎞️ اكشف فيلم</button>
         <button class="start" id="startBtn" onclick="startTimer()" disabled>⏱️ ابدأ 1:30</button>
         <button class="secondary" id="changeBtn" onclick="changeMovie()" disabled>🎲 تغيير الفيلم</button>
+        <button class="secondary" id="reminderBtn" onclick="showMovieReminder()" disabled>👁️ عرض الفيلم 3 ثواني</button>
         <button class="correct" id="correctBtn" onclick="markCorrect()" disabled>✔ صح</button>
         <button class="skip" id="skipBtn" onclick="skipMovie()" disabled>❌ غلط / الوقت خلص</button>
         <button class="secondary wide" onclick="resetGame()">🔄 لعبة جديدة</button>
@@ -519,10 +520,10 @@
     <div class="side-title">متابعة اللعبة</div>
     <p class="mini-text">الأفلام لا تتكرر بين الفريقين في نفس اللعبة. لو الفريق ما عرفش أو الوقت خلص، الجولة تتحسب غلط وتقدر تكشف فيلم جديد للفريق التالي.</p>
     <div class="stats">
-      <div class="stat"><b id="remainingCount">179</b><span>أفلام متبقية</span></div>
+      <div class="stat"><b id="remainingCount">275</b><span>أفلام متبقية</span></div>
       <div class="stat"><b id="playedCount">0</b><span>جولات ملعوبة</span></div>
       <div class="stat"><b id="usedCount">0</b><span>أفلام مستخدمة سابقاً</span></div>
-      <div class="stat"><b id="totalCount">179</b><span>إجمالي الأفلام</span></div>
+      <div class="stat"><b id="totalCount">275</b><span>إجمالي الأفلام</span></div>
     </div>
     <div class="controls">
       <button class="secondary" onclick="copyUsedMovies()">📤 نسخ الأفلام المستخدمة</button>
@@ -536,7 +537,6 @@
 <script>
 const movies = [
   { name: 'الفيل الأزرق', era: 'جديد', difficulty: 'سهل' },
-  { name: 'ولاد رزق', era: 'جديد', difficulty: 'سهل' },
   { name: 'بيت الروبي', era: 'جديد', difficulty: 'سهل' },
   { name: 'شماريخ', era: 'جديد', difficulty: 'متوسط' },
   { name: 'فضل ونعمة', era: 'جديد', difficulty: 'سهل' },
@@ -564,7 +564,6 @@ const movies = [
   { name: 'إبراهيم الأبيض', era: 'جديد', difficulty: 'متوسط' },
   { name: 'قبل زحمة الصيف', era: 'جديد', difficulty: 'صعب' },
   { name: 'مرجان أحمد مرجان', era: 'جديد', difficulty: 'سهل' },
-  { name: 'زكي شان', era: 'جديد', difficulty: 'سهل' },
   { name: 'حريم كريم', era: 'جديد', difficulty: 'سهل' },
   { name: 'ملاكي إسكندرية', era: 'جديد', difficulty: 'متوسط' },
   { name: 'تيتو', era: 'جديد', difficulty: 'متوسط' },
@@ -574,10 +573,8 @@ const movies = [
   { name: 'اللي بالي بالك', era: 'جديد', difficulty: 'متوسط' },
   { name: 'مافيا', era: 'جديد', difficulty: 'سهل' },
   { name: 'همام في أمستردام', era: 'جديد', difficulty: 'متوسط' },
-  { name: 'الخروج للنهار', era: 'جديد', difficulty: 'صعب' },
   { name: 'عبود على الحدود', era: 'جديد', difficulty: 'سهل' },
   { name: 'يوم مر ويوم حلو', era: 'قديم', difficulty: 'متوسط' },
-  { name: 'الإرهاب والكباب', era: 'قديم', difficulty: 'سهل' },
   { name: 'القاهرة 30', era: 'قديم', difficulty: 'صعب' },
   { name: 'بخيت وعديلة', era: 'قديم', difficulty: 'سهل' },
   { name: 'البداية', era: 'قديم', difficulty: 'متوسط' },
@@ -586,7 +583,6 @@ const movies = [
   { name: 'يا دنيا يا غرامي', era: 'قديم', difficulty: 'متوسط' },
   { name: 'شمس الزناتي', era: 'قديم', difficulty: 'سهل' },
   { name: 'النداهة', era: 'قديم', difficulty: 'صعب' },
-  { name: 'كراكون في الشارع', era: 'قديم', difficulty: 'سهل' },
   { name: 'سلام يا صاحبي', era: 'قديم', difficulty: 'سهل' },
   { name: 'زوجتي والكلب', era: 'قديم', difficulty: 'صعب' },
   { name: 'العار', era: 'قديم', difficulty: 'صعب' },
@@ -636,37 +632,26 @@ const movies = [
   { name: 'الدادة دودي', era: 'جديد', difficulty: 'سهل' },
   { name: 'طائر الليل الحزين', era: 'قديم', difficulty: 'صعب' },
   { name: 'الرجل العناب', era: 'جديد', difficulty: 'متوسط' },
-  { name: 'تجارة السموم', era: 'قديم', difficulty: 'صعب' },
-  { name: 'نظرة الحب', era: 'جديد', difficulty: 'صعب' },
   { name: 'الحقونا', era: 'قديم', difficulty: 'صعب' },
-  { name: 'لحم رخيص', era: 'قديم', difficulty: 'صعب' },
   { name: 'مستر كراتيه', era: 'قديم', difficulty: 'متوسط' },
   { name: 'مخالب امرأة', era: 'قديم', difficulty: 'صعب' },
   { name: 'ممنوع في ليلة الدخلة', era: 'قديم', difficulty: 'صعب' },
   { name: 'رمضان مبروك أبو العلمين حمودة', era: 'جديد', difficulty: 'متوسط' },
   { name: 'عيب يا لولو يا لولو عيب', era: 'قديم', difficulty: 'صعب' },
   { name: 'ألو أنا القطة', era: 'قديم', difficulty: 'صعب' },
-  { name: 'عليش دخل الجيش', era: 'قديم', difficulty: 'صعب' },
   { name: 'الخرتيت', era: 'قديم', difficulty: 'صعب' },
   { name: 'للفقيد الرحمة', era: 'قديم', difficulty: 'صعب' },
   { name: 'يا تحب يا تقب', era: 'قديم', difficulty: 'صعب' },
   { name: 'شباب امرأة', era: 'قديم', difficulty: 'صعب' },
-  { name: 'درب المهابيل', era: 'قديم', difficulty: 'صعب' },
   { name: 'العرضحالجي في قضية نصب', era: 'قديم', difficulty: 'صعب' },
   { name: 'حالة وهيبة حرجة', era: 'جديد', difficulty: 'صعب' },
-  { name: 'كذلك في الزمالك', era: 'جديد', difficulty: 'صعب' },
   { name: 'فلاح في الكونجرس', era: 'جديد', difficulty: 'صعب' },
-  { name: 'عودة مدرسة المشاغبين', era: 'جديد', difficulty: 'صعب' },
-  { name: 'خريف آدم', era: 'جديد', difficulty: 'صعب' },
   { name: 'جالا جالا', era: 'جديد', difficulty: 'صعب' },
   { name: 'جواز بقرار جمهوري', era: 'جديد', difficulty: 'صعب' },
   { name: 'زكية زكريا في البرلمان', era: 'جديد', difficulty: 'صعب' },
   { name: 'الرقص في المجهول', era: 'قديم', difficulty: 'صعب' },
-  { name: 'الجريمة تدق الباب', era: 'قديم', difficulty: 'صعب' },
-  { name: 'النعامة والطاووس', era: 'جديد', difficulty: 'صعب' },
   { name: 'عرق البلح', era: 'قديم', difficulty: 'صعب' },
   { name: 'زمن لورا', era: 'جديد', difficulty: 'صعب' },
-  { name: 'بسيوني تحت القبة', era: 'قديم', difficulty: 'صعب' },
   { name: 'لامؤاخذة يا دعبس', era: 'جديد', difficulty: 'صعب' },
   { name: 'مؤلف ومخرج وحرامي', era: 'جديد', difficulty: 'صعب' },
   { name: 'إن غاب القط', era: 'جديد', difficulty: 'صعب' },
@@ -676,7 +661,6 @@ const movies = [
   { name: 'الناصر صلاح الدين', era: 'قديم', difficulty: 'صعب' },
   { name: 'الأرض', era: 'قديم', difficulty: 'صعب' },
   { name: 'بداية ونهاية', era: 'قديم', difficulty: 'صعب' },
-  { name: 'اللص والكلاب', era: 'قديم', difficulty: 'صعب' },
   { name: 'إمبراطورية ميم', era: 'قديم', difficulty: 'صعب' },
   { name: 'شفيقة ومتولي', era: 'قديم', difficulty: 'صعب' },
   { name: 'الأيدي الناعمة', era: 'قديم', difficulty: 'صعب' },
@@ -689,13 +673,10 @@ const movies = [
   { name: 'معطراً بالنعناع', era: 'جديد', difficulty: 'صعب' },
   { name: 'ضي: سيرة أهل الضي', era: 'جديد', difficulty: 'صعب' },
   { name: 'أوسكار: عودة الماموث', era: 'جديد', difficulty: 'صعب' },
-  { name: 'فار بسبع ترواح', era: 'جديد', difficulty: 'صعب' },
   { name: 'سنو وايت', era: 'جديد', difficulty: 'صعب' },
   { name: 'لأول مرة', era: 'جديد', difficulty: 'صعب' },
-  { name: 'استنساخ', era: 'جديد', difficulty: 'صعب' },
   { name: 'خريطة رأس السنة', era: 'جديد', difficulty: 'صعب' },
   { name: 'الصفا ثانوية بنات', era: 'جديد', difficulty: 'صعب' },
-  { name: 'روكي الغلابة', era: 'جديد', difficulty: 'صعب' },
   { name: 'درويش', era: 'جديد', difficulty: 'صعب' },
   { name: 'ريستارت', era: 'جديد', difficulty: 'صعب' },
   { name: 'في عز الضهر', era: 'جديد', difficulty: 'صعب' },
@@ -713,7 +694,123 @@ const movies = [
   { name: 'حمص وحلاوة', era: 'جديد', difficulty: 'صعب' },
   { name: 'مقسوم', era: 'جديد', difficulty: 'صعب' },
   { name: 'تاني تاني', era: 'جديد', difficulty: 'صعب' },
-  { name: 'آل شنب', era: 'جديد', difficulty: 'صعب' }
+  { name: 'خارج الخدمة', era: 'جديد', difficulty: 'صعب' },
+  { name: 'بتوقيت القاهرة', era: 'جديد', difficulty: 'صعب' },
+  { name: 'أسوار القمر', era: 'جديد', difficulty: 'صعب' },
+  { name: 'يوم مالوش لازمة', era: 'جديد', difficulty: 'صعب' },
+  { name: 'سعيكم مشكور يا برو', era: 'جديد', difficulty: 'صعب' },
+  { name: 'خانة اليك', era: 'جديد', difficulty: 'صعب' },
+  { name: 'آخر أيام المدينة', era: 'جديد', difficulty: 'صعب' },
+  { name: 'علي معزة وإبراهيم', era: 'جديد', difficulty: 'صعب' },
+  { name: 'الماء والخضرة والوجه الحسن', era: 'جديد', difficulty: 'صعب' },
+  { name: 'زي عود الكبريت', era: 'جديد', difficulty: 'صعب' },
+  { name: 'يوم للستات', era: 'جديد', difficulty: 'صعب' },
+  { name: 'الباب يفوت أمل', era: 'جديد', difficulty: 'صعب' },
+  { name: 'الأصليين', era: 'جديد', difficulty: 'صعب' },
+  { name: 'شيخ جاكسون', era: 'جديد', difficulty: 'صعب' },
+  { name: 'فوتوكوبي', era: 'جديد', difficulty: 'صعب' },
+  { name: 'يوم من الأيام', era: 'جديد', difficulty: 'صعب' },
+  { name: 'آخر ديك في مصر', era: 'جديد', difficulty: 'صعب' },
+  { name: 'بشتري راجل', era: 'جديد', difficulty: 'صعب' },
+  { name: 'بلاش تبوسني', era: 'جديد', difficulty: 'صعب' },
+  { name: 'عيار ناري', era: 'جديد', difficulty: 'صعب' },
+  { name: 'ليل خارجي', era: 'جديد', difficulty: 'صعب' },
+  { name: 'ورد مسموم', era: 'جديد', difficulty: 'صعب' },
+  { name: 'جريمة الإيموبيليا', era: 'جديد', difficulty: 'صعب' },
+  { name: 'لما بنتولد', era: 'جديد', difficulty: 'صعب' },
+  { name: 'الطيب والشرس واللعوب', era: 'جديد', difficulty: 'صعب' },
+  { name: 'قهوة بورصة مصر', era: 'جديد', difficulty: 'صعب' },
+  { name: 'إنت حبيبي وبس', era: 'جديد', difficulty: 'صعب' },
+  { name: 'استدعاء ولي عمرو', era: 'جديد', difficulty: 'صعب' },
+  { name: 'خيال مآتة', era: 'جديد', difficulty: 'صعب' },
+  { name: 'يوم وليلة', era: 'جديد', difficulty: 'صعب' },
+  { name: 'دفع رباعي بقوة', era: 'جديد', difficulty: 'صعب' },
+  { name: 'دماغ شيطان', era: 'جديد', difficulty: 'صعب' },
+  { name: 'صندوق الدنيا', era: 'جديد', difficulty: 'صعب' },
+  { name: 'خط دم', era: 'جديد', difficulty: 'صعب' },
+  { name: 'عفريت ترانزيت', era: 'جديد', difficulty: 'صعب' },
+  { name: 'حظر تجول', era: 'جديد', difficulty: 'صعب' },
+  { name: 'الحوت الأزرق', era: 'جديد', difficulty: 'صعب' },
+  { name: 'زنزانة 7', era: 'جديد', difficulty: 'صعب' },
+  { name: 'صابر وراضي', era: 'جديد', difficulty: 'صعب' },
+  { name: 'أصحاب ولا أعز', era: 'جديد', difficulty: 'صعب' },
+  { name: 'الباب الأخضر', era: 'جديد', difficulty: 'صعب' },
+  { name: 'تحت تهديد السلاح', era: 'جديد', difficulty: 'صعب' },
+  { name: 'تماسيح النيل', era: 'جديد', difficulty: 'صعب' },
+  { name: 'خرجوا ولم يعودوا', era: 'جديد', difficulty: 'صعب' },
+  { name: 'خطة مازنجر', era: 'جديد', difficulty: 'صعب' },
+  { name: 'الدعوة عامة', era: 'جديد', difficulty: 'صعب' },
+  { name: 'معالي ماما', era: 'جديد', difficulty: 'صعب' },
+  { name: 'مهمة مش مهمة', era: 'جديد', difficulty: 'صعب' },
+  { name: 'نبيل الجميل أخصائي تجميل', era: 'جديد', difficulty: 'صعب' },
+  { name: 'حظك اليوم', era: 'جديد', difficulty: 'صعب' },
+  { name: 'هاشتاج جوزني', era: 'جديد', difficulty: 'صعب' },
+  { name: 'أبو صدام', era: 'جديد', difficulty: 'صعب' },
+  { name: 'برا المنهج', era: 'جديد', difficulty: 'صعب' },
+  { name: 'قبل الأربعين', era: 'جديد', difficulty: 'صعب' },
+  { name: 'عروستي', era: 'جديد', difficulty: 'صعب' },
+  { name: 'مربع برمودة', era: 'جديد', difficulty: 'صعب' },
+  { name: 'فرق خبرة', era: 'جديد', difficulty: 'صعب' },
+  { name: 'ثانية واحدة', era: 'جديد', difficulty: 'صعب' },
+  { name: 'النهارده يوم جميل', era: 'جديد', difficulty: 'صعب' },
+  { name: '30 مارس', era: 'جديد', difficulty: 'صعب' },
+  { name: 'أعز الولد', era: 'جديد', difficulty: 'صعب' },
+  { name: 'المحكمة', era: 'جديد', difficulty: 'صعب' },
+  { name: 'ساحر النساء', era: 'جديد', difficulty: 'صعب' },
+  { name: 'أخي فوق الشجرة', era: 'جديد', difficulty: 'صعب' },
+  { name: 'أولاد حريم كريم', era: 'جديد', difficulty: 'صعب' },
+  { name: 'ابن الحاج أحمد', era: 'جديد', difficulty: 'صعب' },
+  { name: 'اتنين للإيجار', era: 'جديد', difficulty: 'صعب' },
+  { name: 'الخميس اللي جاي', era: 'جديد', difficulty: 'صعب' },
+  { name: 'دولارات دولارات', era: 'جديد', difficulty: 'صعب' },
+  { name: 'رمسيس باريس', era: 'جديد', difficulty: 'صعب' },
+  { name: 'ساعة إجابة', era: 'جديد', difficulty: 'صعب' },
+  { name: 'سنة أولى خطف', era: 'جديد', difficulty: 'صعب' },
+  { name: 'كارت شحن', era: 'جديد', difficulty: 'صعب' },
+  { name: 'لف وارجع تاني', era: 'جديد', difficulty: 'صعب' },
+  { name: 'مطرح مطروح', era: 'جديد', difficulty: 'صعب' },
+  { name: 'مغامرات كوكو', era: 'جديد', difficulty: 'صعب' },
+  { name: 'مندوب مبيعات', era: 'جديد', difficulty: 'صعب' },
+  { name: 'ويزو سكول', era: 'جديد', difficulty: 'صعب' },
+  { name: 'ريش', era: 'جديد', difficulty: 'صعب' },
+  { name: 'استقالة عالمة ذرة', era: 'قديم', difficulty: 'صعب' },
+  { name: 'أين تخبئون الشمس', era: 'قديم', difficulty: 'صعب' },
+  { name: 'شفاه لا تعرف الكذب', era: 'قديم', difficulty: 'صعب' },
+  { name: 'لست شيطاناً ولا ملاكاً', era: 'قديم', difficulty: 'صعب' },
+  { name: 'كم أنت حزين أيها الحب', era: 'قديم', difficulty: 'صعب' },
+  { name: 'انتبهوا أيها السادة', era: 'قديم', difficulty: 'صعب' },
+  { name: 'دائرة الشك', era: 'قديم', difficulty: 'صعب' },
+  { name: 'الحل اسمه نظيرة', era: 'قديم', difficulty: 'صعب' },
+  { name: 'من يطفئ النار', era: 'قديم', difficulty: 'صعب' },
+  { name: 'أنا لا أكذب ولكني أتجمل', era: 'قديم', difficulty: 'صعب' },
+  { name: 'قليل من الحب كثير من العنف', era: 'قديم', difficulty: 'صعب' },
+  { name: 'البحث عن سيد مرزوق', era: 'قديم', difficulty: 'صعب' },
+  { name: 'يا مهلبية يا', era: 'قديم', difficulty: 'صعب' },
+  { name: 'الهروب إلى القمة', era: 'قديم', difficulty: 'صعب' },
+  { name: 'صمت الخرفان', era: 'قديم', difficulty: 'صعب' },
+  { name: 'قشر البندق', era: 'قديم', difficulty: 'صعب' },
+  { name: 'طأطأ وريكا وكاظم بيه', era: 'قديم', difficulty: 'صعب' },
+  { name: 'إنذار بالطاعة', era: 'قديم', difficulty: 'صعب' },
+  { name: 'ديسكو ديسكو', era: 'قديم', difficulty: 'صعب' },
+  { name: 'ليه يا بنفسج', era: 'قديم', difficulty: 'صعب' },
+  { name: 'مرسيدس', era: 'قديم', difficulty: 'صعب' },
+  { name: 'الكومبارس', era: 'قديم', difficulty: 'صعب' },
+  { name: 'الحب في الثلاجة', era: 'قديم', difficulty: 'صعب' },
+  { name: 'ضحك ولعب وجد وحب', era: 'قديم', difficulty: 'صعب' },
+  { name: 'كابوريا', era: 'قديم', difficulty: 'صعب' },
+  { name: 'امرأة واحدة لا تكفي', era: 'قديم', difficulty: 'صعب' },
+  { name: 'قلب الليل', era: 'قديم', difficulty: 'صعب' },
+  { name: 'أيام الغضب', era: 'قديم', difficulty: 'صعب' },
+  { name: 'كتيبة الإعدام', era: 'قديم', difficulty: 'صعب' },
+  { name: 'جري الوحوش', era: 'قديم', difficulty: 'صعب' },
+  { name: 'إنقاذ ما يمكن إنقاذه', era: 'قديم', difficulty: 'صعب' },
+  { name: 'منزل العائلة المسمومة', era: 'قديم', difficulty: 'صعب' },
+  { name: 'سعد اليتيم', era: 'قديم', difficulty: 'صعب' },
+  { name: 'فوزية البرجوازية', era: 'قديم', difficulty: 'صعب' },
+  { name: 'عفواً أيها القانون', era: 'قديم', difficulty: 'صعب' },
+  { name: 'عندما يأتي المساء', era: 'قديم', difficulty: 'صعب' },
+  { name: 'لا تسألني من أنا', era: 'قديم', difficulty: 'صعب' },
+  { name: 'حدوتة مصرية', era: 'قديم', difficulty: 'صعب' }
 ];
 
 const archivedMovies = [
@@ -840,7 +937,28 @@ const archivedMovies = [
   { name: 'سفير جهنم', era: 'قديم', difficulty: 'صعب' },
   { name: 'إيجي بست', era: 'جديد', difficulty: 'صعب' },
   { name: 'جرانيتا', era: 'جديد', difficulty: 'صعب' },
-  { name: 'للحب قصة أخيرة', era: 'قديم', difficulty: 'صعب' }
+  { name: 'للحب قصة أخيرة', era: 'قديم', difficulty: 'صعب' },
+  { name: 'كراكون في الشارع', era: 'قديم', difficulty: 'سهل' },
+  { name: 'الإرهاب والكباب', era: 'قديم', difficulty: 'سهل' },
+  { name: 'فار بسبع ترواح', era: 'جديد', difficulty: 'صعب' },
+  { name: 'خريف آدم', era: 'جديد', difficulty: 'صعب' },
+  { name: 'النعامة والطاووس', era: 'جديد', difficulty: 'صعب' },
+  { name: 'عليش دخل الجيش', era: 'قديم', difficulty: 'صعب' },
+  { name: 'استنساخ', era: 'جديد', difficulty: 'صعب' },
+  { name: 'روكي الغلابة', era: 'جديد', difficulty: 'صعب' },
+  { name: 'درب المهابيل', era: 'قديم', difficulty: 'صعب' },
+  { name: 'آل شنب', era: 'جديد', difficulty: 'صعب' },
+  { name: 'الجريمة تدق الباب', era: 'قديم', difficulty: 'صعب' },
+  { name: 'بسيوني تحت القبة', era: 'قديم', difficulty: 'صعب' },
+  { name: 'زكي شان', era: 'جديد', difficulty: 'سهل' },
+  { name: 'ولاد رزق', era: 'جديد', difficulty: 'سهل' },
+  { name: 'نظرة الحب', era: 'جديد', difficulty: 'صعب' },
+  { name: 'الخروج للنهار', era: 'جديد', difficulty: 'صعب' },
+  { name: 'لحم رخيص', era: 'قديم', difficulty: 'صعب' },
+  { name: 'اللص والكلاب', era: 'قديم', difficulty: 'صعب' },
+  { name: 'كذلك في الزمالك', era: 'جديد', difficulty: 'صعب' },
+  { name: 'تجارة السموم', era: 'قديم', difficulty: 'صعب' },
+  { name: 'عودة مدرسة المشاغبين', era: 'جديد', difficulty: 'صعب' }
 ];
 
 const fullMode = new URLSearchParams(window.location.search).get('full') === '1';
@@ -854,6 +972,7 @@ let currentMovie = null;
 let roundActive = false;
 let timerInterval = null;
 let autoStartInterval = null;
+let reminderTimeout = null;
 let autoStartLeft = 10;
 let timeLeft = 90;
 let played = 0;
@@ -989,6 +1108,7 @@ function revealMovie() {
   `;
   document.getElementById('startBtn').disabled = false;
   document.getElementById('changeBtn').disabled = false;
+  document.getElementById('reminderBtn').disabled = true;
   document.getElementById('correctBtn').disabled = true;
   document.getElementById('skipBtn').disabled = false;
   document.getElementById('revealBtn').disabled = true;
@@ -1010,6 +1130,7 @@ function changeMovie() {
   `;
   document.getElementById('startBtn').disabled = false;
   document.getElementById('changeBtn').disabled = false;
+  document.getElementById('reminderBtn').disabled = true;
   document.getElementById('correctBtn').disabled = true;
   document.getElementById('skipBtn').disabled = false;
   document.getElementById('revealBtn').disabled = true;
@@ -1057,6 +1178,7 @@ function startTimer() {
   movieMetaEl.innerHTML = '<span class="pill">وقت التمثيل بدأ</span><span class="pill">بدون كلام</span>';
   document.getElementById('startBtn').disabled = true;
   document.getElementById('changeBtn').disabled = false;
+  document.getElementById('reminderBtn').disabled = false;
   document.getElementById('correctBtn').disabled = false;
   document.getElementById('skipBtn').disabled = false;
   timerEl.className = 'timer';
@@ -1080,7 +1202,28 @@ function startTimer() {
   }, 1000);
 }
 
+function showMovieReminder() {
+  if (!currentMovie || !roundActive) return;
+  clearMovieReminder();
+  movieNameEl.textContent = currentMovie.name;
+  document.getElementById('reminderBtn').disabled = true;
+
+  reminderTimeout = setTimeout(() => {
+    reminderTimeout = null;
+    if (currentMovie && roundActive) {
+      movieNameEl.textContent = 'الفيلم مخفي لحد نهاية الوقت';
+      document.getElementById('reminderBtn').disabled = false;
+    }
+  }, 3000);
+}
+
+function clearMovieReminder() {
+  clearTimeout(reminderTimeout);
+  reminderTimeout = null;
+}
+
 function handleTimeExpired() {
+  clearMovieReminder();
   roundActive = false;
   movieNameEl.textContent = currentMovie.name;
   movieMetaEl.innerHTML = `
@@ -1091,10 +1234,12 @@ function handleTimeExpired() {
   document.getElementById('correctBtn').disabled = false;
   document.getElementById('skipBtn').disabled = false;
   document.getElementById('changeBtn').disabled = false;
+  document.getElementById('reminderBtn').disabled = true;
   showToast('الوقت خلص، سجل النتيجة');
 }
 
 function resetTimer() {
+  clearMovieReminder();
   clearAutoStartCountdown();
   clearInterval(timerInterval);
   timerInterval = null;
@@ -1125,6 +1270,7 @@ function skipMovie() {
 
 function finishRound(success, label) {
   clearInterval(timerInterval);
+  clearMovieReminder();
   clearAutoStartCountdown();
   timerInterval = null;
   roundActive = false;
@@ -1141,6 +1287,7 @@ function finishRound(success, label) {
   document.getElementById('revealBtn').disabled = false;
   document.getElementById('startBtn').disabled = true;
   document.getElementById('changeBtn').disabled = true;
+  document.getElementById('reminderBtn').disabled = true;
   document.getElementById('correctBtn').disabled = true;
   document.getElementById('skipBtn').disabled = true;
   setTeam(team === 1 ? 2 : 1);
@@ -1237,6 +1384,7 @@ function resetGame() {
   document.getElementById('revealBtn').disabled = false;
   document.getElementById('startBtn').disabled = true;
   document.getElementById('changeBtn').disabled = true;
+  document.getElementById('reminderBtn').disabled = true;
   document.getElementById('correctBtn').disabled = true;
   document.getElementById('skipBtn').disabled = true;
   movieLabelEl.textContent = 'اضغط "اكشف فيلم" عشان تبدأ جولة جديدة';
