@@ -2,6 +2,13 @@
 
 This file tracks movies removed from the active Fawzy Movies pool because they were played.
 
+## Played Before Archive Tracking
+
+- كيرة والجن
+- موسى
+- البعبع
+- الممر
+
 ## 2026-09-26
 
 - عمارة يعقوبيان
@@ -167,3 +174,22 @@ This file tracks movies removed from the active Fawzy Movies pool because they w
 - كذلك في الزمالك
 - تجارة السموم
 - عودة مدرسة المشاغبين
+
+## 2026-11-29
+
+- الإنس والجن
+- سمير أبو النيل
+- فلاح في الكونجرس
+- أخي فوق الشجرة
+- يوم من الأيام
+- مقسوم
+- سعد اليتيم
+- الحقونا
+- دائرة الشك
+- ضحك ولعب وجد وحب
+- فوزية البرجوازية
+- في عز الضهر
+- شفيقة ومتولي
+- قهوة بورصة مصر
+- خيال مآتة
+- مهمة مش مهمة
